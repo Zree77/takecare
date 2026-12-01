@@ -29,7 +29,7 @@ spec:
             - name: mysql-storage
               mountPath: /var/lib/mysql
         - name: django
-          image: 658469473117.dkr.ecr.ap-south-1.amazonaws.com/takecare:latest
+          image: 658469473117.dkr.ecr.ap-south-1.amazonaws.com/takecare:build-3
           ports:
             - containerPort: 8000
           command:
