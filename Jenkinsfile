@@ -16,7 +16,13 @@ pipeline {
         }
         stage('Semgrep SAST') {
             steps {
-                sh 'semgrep scan --config auto --json --output semgrep-report.json . || true'
+                 sh '''
+                docker run --rm \
+                 -v "$WORKSPACE:/src" \
+                 semgrep/semgrep \
+                 semgrep scan --config auto --json \
+                 --output /src/semgrep-report.json /src || true
+             '''
             }
         }
         stage('Trivy Filesystem Scan') {
