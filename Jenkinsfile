@@ -91,7 +91,7 @@ EOF
                         export GIT_ASKPASS=/tmp/git-askpass.sh
                         export GIT_TERMINAL_PROMPT=0
                         git pull --rebase origin main
-                        git push origin main
+                        git push origin HEAD:main
                         rm -f /tmp/git-askpass.sh
                     '''
                 }
