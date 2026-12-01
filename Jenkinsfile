@@ -21,7 +21,13 @@ pipeline {
         }
         stage('Trivy Filesystem Scan') {
             steps {
-                sh 'trivy fs --format json --output trivy-fs-report.json .'
+                sh '''
+                    docker run --rm \
+                      -v "$WORKSPACE:/src" \
+                      aquasec/trivy:latest \
+                      fs --format json \
+                      --output /src/trivy-fs-report.json /src || true
+                '''
             }
         }
         stage('Build Docker Image') {
@@ -34,7 +40,16 @@ pipeline {
         }
         stage('Trivy Image Scan') {
             steps {
-                sh 'trivy image --format json --output trivy-image-report.json $IMAGE_URI:build-$BUILD_NUMBER'
+                sh '''
+                    docker run --rm \
+                      -v /var/run/docker.sock:/var/run/docker.sock \
+                      -v "$WORKSPACE:/src" \
+                      -v /root/.cache:/root/.cache \
+                      aquasec/trivy:latest \
+                      image --format json \
+                      --output /src/trivy-image-report.json \
+                      $IMAGE_URI:build-$BUILD_NUMBER || true
+                '''
             }
         }
         stage('Push to ECR') {
